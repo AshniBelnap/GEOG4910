@@ -1,0 +1,74 @@
+﻿GHGRP ID,Landfill ID,Landfill Name,State,Physical Address,City,County,Zip Code,Latitude,Longitude,Ownership Type,Landfill Owner Organization(s),Year Landfill Opened,Landfill Closure Year,Current Landfill Status,Waste in Place (tons),Waste in Place Year,LFG Collection System In Place?,LFG Collected (mmscfd),LFG Flared (mmscfd),Project ID,Current Project Status,Project Name,Project Start Date,Project Shutdown Date,Project Type Category,LFG Energy Project Type,RNG Delivery Method,Actual MW Generation,Rated MW Capacity,LFG Flow to Project (mmscfd),Current Year Emission Reductions (MMTCO2e/yr) - Direct,Current Year Emission Reductions (MMTCO2e/yr) - Avoided
+1006417,1539,Bayview LF,UT,10800 South State Road 68,Elberta,Utah,84626,40.033856,-111.958306,Public,Northern Utah Environmental Resource Agency (NUERA),1991,2070,Open,5313812,2022,No,,,1616-0,Construction,Project #1,1/1/2024,,Renewable Natural Gas,Vehicle Fuel,Pipeline Injection,,,1.008,,
+,1553,Beaver County LF,UT,1950 N 1250 W,Beaver,Beaver,84713,38.3059,-112.668,Public,Beaver County SSD #5,1968,2026,Open,107648,,No,,,1630-0,Future Potential,,,,Unknown,Unknown,,,,,,
+,1548,Blanding LF,UT,,Blanding,San Juan,,,,Public,Blanding City,1956,1995,Closed,50780,,No,,,1625-0,Low Potential,,,,Unknown,Unknown,,,,,,
+1003818,1540,Bountiful Sanitary LF,UT,1300 West Pages Lane,Woods Cross,Davis,84087,40.913,-111.92,Public,Bountiful City Corporation,1960,2050,Open,3633981,2022,No,,,1617-0,Candidate,,,,Unknown,Unknown,,,,,,
+,1521,Brigham City LF,UT,,Brigham,Box Elder,,,,Public,Box Elder County,1960,1995,Closed,693000,,No,,,1598-0,Low Potential,,,,Unknown,Unknown,,,,,,
+,1529,Callao LF,UT,,,Juab,,,,Unknown,,1970,,Closed,,,No,,,1606-0,Unknown,,,,Unknown,Unknown,,,,,,
+,1544,Carbon County LF,UT,2835 E Airport Road,Price,Carbon,84501,39.604,-110.76,Public,Carbon County,1956,1995,Closed,280000,,No,,,1621-0,Low Potential,,,,Unknown,Unknown,,,,,,
+1003949,1527,City of Logan Sanitary Landfill,UT,1400 West 200 North,Logan,Cache,84321,41.7317,-111.87,Public,"City of Logan, UT",1960,2017,Closed,3017085,2017,No,,,1604-0,Low Potential,,,,Unknown,Unknown,,,,,,
+,1549,City of Monticello LF,UT,,Monticello,San Juan,,,,Private,Max Dalton,1960,1995,Closed,36000,,No,,,1626-0,Low Potential,,,,Unknown,Unknown,,,,,,
+1007282,1541,Davis County Landfill,UT,"1997 E 3500 N
+650 East Highway 193",Layton,Davis,84040,41.114,-111.931,Private,"Wasatch Integrated Waste Management District, UT",1953,2042,Open,5150066,2022,Yes,2.099,1.139,1618-0,Operational,Project #1,1/13/2005,,Electricity,Reciprocating Engine,,1.2,1.32,0.9,0.0607,0.0058
+1007282,1541,Davis County Landfill,UT,"1997 E 3500 N
+650 East Highway 193",Layton,Davis,84040,41.114,-111.931,Private,"Wasatch Integrated Waste Management District, UT",1953,2042,Open,5150066,2022,Yes,2.099,1.139,1618-1,Operational,"Project #1, Expansion #1",7/1/2008,,Electricity,Reciprocating Engine,,1.05,1.05,0.55,0.0531,0.0051
+1007282,1541,Davis County Landfill,UT,"1997 E 3500 N
+650 East Highway 193",Layton,Davis,84040,41.114,-111.931,Private,"Wasatch Integrated Waste Management District, UT",1953,2042,Open,5150066,2022,Yes,2.099,1.139,201732-0,Operational,Project #2,1/1/2023,,Electricity,Reciprocating Engine,,1.3,1.6,0.864,0.0658,0.0063
+1007282,1541,Davis County Landfill,UT,"1997 E 3500 N
+650 East Highway 193",Layton,Davis,84040,41.114,-111.931,Private,"Wasatch Integrated Waste Management District, UT",1953,2042,Open,5150066,2022,Yes,2.099,1.139,201886-0,Planned,Project #3,12/31/2025,,Renewable Natural Gas,Other,Pipeline Injection,,,,,
+,1565,Duchesne County LF,UT,"Highway 87
+8.5 miles N of town",Duchesne,Duchesne,84021,40.267501,-110.366667,Public,"Duchesne County; Wasatch County, UT",1984,2044,Open,,,No,,,1642-0,Unknown,,,,Unknown,Unknown,,,,,,
+1007944,2074,ECDC Environmental Landfill,UT,1111 West Highway 123,East Carbon,Carbon,84520,39.534,-110.448,Private,"Republic Services, Inc.",1992,2945,Open,17544397,2022,Yes,0.848,0.848,180128-0,Candidate,,,,Unknown,Unknown,,,,,,
+,1545,Emery County LF,UT,"off N. Des Bee Dove Road
+2.4 mi N of State Hwy 29",Castle Dale,Emery,84513,39.2623,-111.029,Public,"Emery County, UT",1983,2024,Open,212184,,No,,,1622-0,Future Potential,,,,Unknown,Unknown,,,,,,
+,1532,Eskdale LF,UT,,,Millard,,,,Unknown,,,,Open,,,No,,,1609-0,Unknown,,,,Unknown,Unknown,,,,,,
+,1554,Garfield County/John's Valley LF,UT,,,Garfield,,37.7988,-112.0745,Public,"Garfield County, UT",1992,2044,Open,16200,,No,,,1631-0,Future Potential,,,,Unknown,Unknown,,,,,,
+,1555,Garfield County/Ticaboo LF,UT,"SR-276
+3.5 miles South of Ticaboo",Ticaboo,Garfield,,37.6172,-110.7283,Public,"Garfield County, UT",1993,2014,Closed,8852,,No,,,1632-0,Low Potential,,,,Unknown,Unknown,,,,,,
+,1533,Garrison LF,UT,,Garrison,Millard,,,,Public,"Millard County, UT",1986,1997,Closed,660,,No,,,1610-0,Low Potential,,,,Unknown,Unknown,,,,,,
+,1547,Grand County LF,UT,,Moab,Grand,,,,Public,"Grand County, UT",1960,2004,Closed,76300,,No,,,1624-0,Low Potential,,,,Unknown,Unknown,,,,,,
+,1546,Green River LF,UT,,Green River,Emery,,,,Public,Green River City,1965,1995,Closed,79205,,No,,,1623-0,Low Potential,,,,Unknown,Unknown,,,,,,
+,1522,Grouse Creek LF,UT,,Grouse Creek,Box Elder,84313,41.189446,-113.898334,Public,Box Elder County,1980,1995,Closed,1760,,No,,,1599-0,Low Potential,,,,Unknown,Unknown,,,,,,
+1014096,21222,Intermountain Regional Landfill,UT,800 S. Allen Ranch Road (18150 West),Fairfield,Utah,84013,40.215324,-112.079779,Private,Intermountain Regional Landfill,2012,2050,Open,3154678,2022,No,,,201495-0,Candidate,,,,Unknown,Unknown,,,,,,
+,1556,Iron County/ Armstrong Pit LF,UT,3127 N Iron Springs Road,Cedar City,Iron,84720,37.713889,-113.232223,Public,"Iron County, UT",1994,2044,Open,44962,,No,,,1633-0,Future Potential,,,,Unknown,Unknown,,,,,,
+,1530,Juab Rural Development Agency Landfill,UT,Sheeplane Road,Nephi,Juab,84648,39.684446,-111.925279,Public,"Juab Rural Development Agency, UT",1988,2044,Open,18300,,No,,,1607-0,Future Potential,,,,Unknown,Unknown,,,,,,
+,1557,Kane County/Kanab LF,UT,,Kanab,Kane,84741,37.005556,-112.5,Public,Western Kane County SSD# 1,1981,2044,Open,39680,,No,,,1634-0,Future Potential,,,,Unknown,Unknown,,,,,,
+1003548,20852,Leekay Landfill,UT,6000 West 2100 South,Salt Lake City,Salt Lake,84128,40.726167,-112.0315,Public,State of Utah Division of Wildlife Resources,1982,1993,Closed,4884075,1993,No,,,201109-0,Low Potential,,,,Unknown,Unknown,,,,,,
+,1558,Long Valley Sanitary Landfill,UT,1 mile S. of Glendale on Hwy 89,Glendale,Kane,84729,37.299167,-112.608056,Public,Western Kane County SSD# 1,1988,2094,Open,6560,,No,,,1635-0,Future Potential,,,,Unknown,Unknown,,,,,,
+,1564,Manila City LF,UT,"off Highway 44
+3 miles south of Manila",Manila,Daggett,84046,40.941112,-109.699168,Public,Daggett County; Manila City,1974,,Open,32120,,No,,,1641-0,Future Potential,,,,Unknown,Unknown,,,,,,
+,1534,Millard County LF,UT,2250 S. Highway 50,Delta,Millard,84624,39.32055,-112.47138,Public,"Millard County, UT",1986,2034,Open,67650,,No,,,1611-0,Future Potential,,,,Unknown,Unknown,,,,,,
+1013635,20764,North Valley Landfill (NVL),UT,14200 N. Stink Creek Road,Clarkston,Cache,84305,41.992,-112.051,Public,"City of Logan, UT",2018,2100,Open,403704,2022,No,,,201000-0,Future Potential,,,,Unknown,Unknown,,,,,,
+,1523,Park Valley LF,UT,,Park Valley,Box Elder,,,,Public,Box Elder County,1980,1995,Closed,2400,,No,,,1600-0,Low Potential,,,,Unknown,Unknown,,,,,,
+,1531,Partoun LF,UT,,,Juab,,,,Unknown,,,,Open,,,No,,,1608-0,Unknown,,,,Unknown,Unknown,,,,,,
+,1537,Payson City LF,UT,6665 W 10400 South,Payson,Utah,84651,40.04,-111.804,Public,Payson City Corporation,1951,2014,Closed,616029,,No,,,1614-0,Low Potential,,,,Unknown,Unknown,,,,,,
+,1569,Provo LF,UT,1625 South Industrial Parkway,Provo,Utah,84606,40.21,-111.645,Public,"City of Provo, UT",1963,1991,Closed,1131000,,No,,,1646-0,Low Potential,,,,Unknown,Unknown,,,,,,
+,1528,Rich County LF,UT,off Highway 30,Laketown,Rich,84038,41.777779,-111.153612,Public,"Rich County, UT",1982,2030,Open,40688,,No,,,1605-0,Future Potential,,,,Unknown,Unknown,,,,,,
+1003471,1542,Salt Lake Valley LF,UT,6030 West 1300 South,Salt Lake City,Salt Lake,84104,40.746,-112.042,Public,"Salt Lake City, UT; Salt Lake County, UT",1982,2082,Open,18194683,2022,Yes,4.047,1.602,1619-0,Operational,Project #1,6/30/2006,,Electricity,Reciprocating Engine,,2.93,3.2,1.518,0.1483,0.0141
+,1550,San Juan County/Bluff LF,UT,,Bluff,San Juan,,,,Public,"San Juan County, UT",1980,1995,Closed,1600,,No,,,1627-0,Low Potential,,,,Unknown,Unknown,,,,,,
+,1551,San Juan County/Halls Crossing LF,UT,,Halls Crossing,San Juan,,,,Public,"San Juan County, UT",1970,1995,Closed,9464,,No,,,1628-0,Low Potential,,,,Unknown,Unknown,,,,,,
+,1552,San Juan County/Mexican Hat LF,UT,,Mexican Hat,San Juan,,,,Public,"San Juan County, UT",1980,1995,Closed,1600,,No,,,1629-0,Low Potential,,,,Unknown,Unknown,,,,,,
+,1538,Santaquin County LF,UT,,Santaquin,Utah,,,,Public,Santaquin City,1900,1995,Closed,262080,,No,,,1615-0,Low Potential,,,,Unknown,Unknown,,,,,,
+,1536,Sevier County/Sage Flat LF,UT,"Sage Flat Road
+off SR-24",Sigurd,Sevier,,38.835001,-111.901945,Public,"Sevier County, UT",1994,2024,Open,70200,,No,,,1613-0,Future Potential,,,,Unknown,Unknown,,,,,,
+,1524,Snowville LF,UT,,Snowville,Box Elder,,,,Public,Snowville Town,1970,1997,Closed,8100,,No,,,1601-0,Low Potential,,,,Unknown,Unknown,,,,,,
+,1560,Summit County/Three Mile Canyon LF,UT,6550 West Three Mile Canyon Road,Coalville,Summit,84017,40.758334,-111.400834,Public,"Summit County, UT",1986,2026,Open,358896,,No,,,1637-0,Future Potential,,,,Unknown,Unknown,,,,,,
+1005266,20720,Tekoi Landfill,UT,99 Skull Valley Road,Dugway,Tooele,84022,40.358323,-112.724416,Public,"Skull Valley Band of Goshute Indian Community, UT",2005,2438,Open,3076831,2022,No,,,200927-0,Candidate,,,,Unknown,Unknown,,,,,,
+,1561,Tooele Army Depot LF #1,UT,,Tooele,Tooele,84074,40.470279,-112.356389,Public,Tooele Army Depot (TEAD),,1995,Closed,,,No,,,1638-0,Low Potential,,,,Unknown,Unknown,,,,,,
+,1562,Tooele Army Depot LF #2,UT,,Tooele,Tooele,84074,40.470279,-112.356389,Public,Deseret Chemical Depot,,1995,Closed,,,No,,,1639-0,Low Potential,,,,Unknown,Unknown,,,,,,
+1003864,1543,Trans-Jordan LF,UT,"10473 South Bacchus Highway
+U-111",South Jordan,Salt Lake,84009,40.55862,-112.053,Public,"Trans-Jordan Cities, UT",1958,2032,Open,11960942,2022,Yes,2.274,0,1620-0,Operational,Project #1,4/1/2009,,Electricity,Reciprocating Engine,,4.43,4.8,2.25,0.2242,0.0214
+,1525,Tremonton LF,UT,,Tremonton,Box Elder,,,,Public,Box Elder County,1970,1995,Closed,184600,,No,,,1602-0,Low Potential,,,,Unknown,Unknown,,,,,,
+,1566,Uintah County/Vernal City LF,UT,"2801 E 500 N at Brush Creek Road
+3 mi E of Vernal",Vernal,Uintah,84078,40.465,-109.47222,Public,Uintah County; Vernal City,1950,2025,Open,2773000,,No,,,1643-0,Candidate,,,,Unknown,Unknown,,,,,,
+,1568,Utah County SWSSD LF,UT,,,Utah,,,,Public,,1964,1993,Closed,1707965,,No,,,1645-0,Low Potential,,,,Unknown,Unknown,,,,,,
+1004351,12209,Wasatch Regional Landfill,UT,8833 North Rowley Road,North Skull Valley,Tooele,84029,40.8411,-112.73333,Private,"Republic Services, Inc.",2005,2355,Open,9778534,2022,Yes,1.696,1.696,181131-0,Candidate,,,,Unknown,Unknown,,,,,,
+1005064,1559,Washington County Landfill,UT,325 N Landfill Road,Washington,Washington,84780,37.1432,-113.445,Public,"Washington County Solid Waste, UT",1981,2058,Open,4577754,2022,Yes,0.246,0.246,1636-0,Candidate,,,,Unknown,Unknown,,,,,,
+1011009,1567,Weber County LF,UT,"2599 A Avenue
+2840 F Avenue",Ogden,Weber,84401,41.218,-111.99,Public,"Weber County, UT",1966,1996,Closed,4068838,1996,Yes,0.002,,1644-0,Shutdown,Project #1,1/1/2005,12/31/2020,Electricity,Reciprocating Engine,,1,1.03,0.662,,
+1011009,1567,Weber County LF,UT,"2599 A Avenue
+2840 F Avenue",Ogden,Weber,84401,41.218,-111.99,Public,"Weber County, UT",1966,1996,Closed,4068838,1996,Yes,0.002,,201736-0,Operational,Project #2,9/30/2023,,Electricity,Stirling Cycle Engine,,0.006,0.006,0.007,0.0003,0
+,1563,Wendover City LF,UT,,Wendover,Tooele,,,,Public,Wendover City,1970,1996,Closed,118260,,No,,,1640-0,Low Potential,,,,Unknown,Unknown,,,,,,
+,1535,White Hills Class I LF,UT,"off SR-137
+4 miles SE of Gunnison",Gunnison,Sanpete,,39.12361,-111.7489,Public,Sanpete Sanitary Landfill Cooperative,2001,2066,Open,108396,,No,,,1612-0,Future Potential,,,,Unknown,Unknown,,,,,,
+,1526,Yost LF,UT,,Yost,Box Elder,,,,Public,Box Elder County,1980,1995,Closed,800,,No,,,1603-0,Low Potential,,,,Unknown,Unknown,,,,,,

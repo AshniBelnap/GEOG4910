@@ -1,0 +1,322 @@
+---
+title: "Final project"
+author: "Ashni Belnap, Josie McGregor"
+date: "2025-04-24"
+output: html_document
+---
+
+# Part 1
+### Describe our Data
+
+Q1. Describe and cite your data. Discuss how the data was collected and the implications of this on the generalizability of your analysis, error in the dataset, and bias in the dataset.
+
+##### Citations
+
+U.S. EPA. (2024d). Landfill methane outreach program landfill and project database. <https://www.epa.gov/lmop/lmop-landfill-and-project-database>
+
+##### Data Description
+
+The data consists of landfill data including location, operational status, design capacity, amount of waste in place, and gas collection system status, alongside project-level data, which includes data such as operational status, start date, project size and technology type.
+
+##### Collection Methods
+
+According to the Landfill Methane Outreach Program (LMOP) website:
+
+“Information in the LMOP Database is compiled from a variety of sources, including:
+
+- Information about LFG [(landfill gas)] energy projects voluntarily reported to EPA by LMOP Partners under the authority of the LMOP Information Collection Request (EPA ICR No. 1849.09, OMB Control No. 2060-0446). 
+
+- Data on MSW landfills submitted to EPA in response to the regulatory requirements of 40 CFR Part 98 - the Greenhouse Gas Reporting Program (GHGRP), Subpart HH. These data undergo verification and review processes as part of the GHGRP and are published annually. Note: not all landfills are subject to the requirements of the GHGRP (e.g., those below the reporting threshold).
+
+- Publicly available data on MSW landfills and LFG energy projects, such as news articles, press releases, reports, presentations and organization websites.”
+
+##### Implications
+
+- “Data received for inclusion in the LMOP Database are reviewed for reasonableness and are corroborated via other data sources when possible. Not all data are updated each year. While the Program strives to keep the information as updated and accurate as possible, the database is not exhaustive.” [LMOP](https://www.epa.gov/lmop/lmop-landfill-and-project-database)
+
+- Findings are only applicable to the landfills included in the dataset and should not be generalized to landfills outside of Utah.
+
+- Bias may exist in the data due to the data being voluntarily reported, but should be minimized because of the verification and review processes that take place in the data organization processes carried out by the GHGRP.
+
+
+Q2. Is your data tidy? Why or why not? What steps must be taken to clean your data? Take these steps and provide code.
+
+- The data is very tidy, the way that the original xlsx file is organized is very straightforward and neat, easy to read and to navigate. 
+
+- We need to convert the xlsx/csv to a dataframe and then to a shapefile/spatial object to organize the data for analysis in R.
+
+```{r setup, include=TRUE}
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(terra)
+library(sf)
+library(raster)
+
+lmop <- read.csv("lmopdataut.csv")
+str(lmop)
+lmop_NA<- subset(lmop, !is.na(lmop$Latitude)) #removed NAs#
+lmopshp <- st_as_sf(lmop_NA, coords = c("Longitude", "Latitude"), crs = st_crs(4326))
+class(lmopshp)
+
+```
+
+
+Q3. List at least two research questions you could answer with your data. Describe the variables used to answer these questions and, if relevant, any additional data you may need to collect or construct.
+
+- It has been requested that we create a map of Utah includes locations of landfills and landfill size.
+
+- Variables: `Landfill Name`, `Latitude`, `Longitude`
+
+- Determine whether landfills have gas capture systems, and which landfills don't have gas capture systems but are large enough to support them.
+
+- Variables: `LFG Collection System in Place?`, `Waste in Place (tons)`
+
+
+Q4. For each question, do a “methods brainstorm.” How might you answer these questions based on what you know so far about spatial analysis?
+
+- We can use the aesthetic of the landfill points to show the size of the landfills.
+
+- We can change the aesthetic of the landfill points to display which landfills have LFG Collection in place as well as which landfills are large enough to support them. 
+
+
+### Explore our Data
+
+Q5. Visualize the center and spread of key variables. Describe the distribution of each variable.
+```{r}
+counties <- st_read("Counties.shp")
+crs <- st_crs(32612)
+
+cty_crs <- st_transform(counties, crs)
+lmop_crs <- st_transform(lmopshp, crs(counties))
+
+ plot(lmop_crs$Year.Landfill.Opened, lmop_crs$Waste.in.Place..tons., type = "p", main = "Waste in Place by Year Landfill Opened", xlab = "Year Landfill Opened", ylab = "Waste in Place (tons)")
+
+lmop_onem <- lmop_crs %>%
+
+    filter(lmop_crs$Waste.in.Place..tons. >= 1e+06)
+
+plot(lmop_onem$Year.Landfill.Opened, lmop_onem$Waste.in.Place..tons., type = "p", main = "Waste in Place by Year Landfill Opened", xlab = "Year Landfill Opened", ylab = "Waste in Place (tons)")
+
+```
+
+Q6. Develop a strategy to identify outliers. Query data to see if there are any shared characteristics of outlier observations. 
+```{r}
+summary(lmop_crs$Waste.in.Place..tons.)[["1st Qu."]]
+
+summary(lmop_crs$Waste.in.Place..tons.)[["3rd Qu."]]
+
+boxplot(lmop_crs$Waste.in.Place..tons.)
+```
+
+Q7. Group the data. Compute and visualize summary statistics for each group. 
+```{r}
+onem <- subset(lmop_crs, lmop_crs$Waste.in.Place..tons. >= 1000000)
+summary(onem$Waste.in.Place..tons.)
+
+cand <- subset(lmop_crs, lmop_crs$Current.Project.Status == "Candidate")
+summary(cand$Waste.in.Place..tons.)
+```
+
+Q8. Compute and visualize correlation between two variables.
+```{r}
+cor(cand$Year.Landfill.Opened, cand$Waste.in.Place..tons.)
+plot(cand$Year.Landfill.Opened, cand$Waste.in.Place..tons., xlab = "Year Landfill Opened", ylab = "Waste in Place (Tons)")
+```
+
+Q9. Create an exploratory and multivariate visualization of your dataset based on one or more of your research questions.
+```{r}
+"The LMOP dataset does not work with this goal."
+```
+
+
+# Part 2
+### Tidying our Data
+
+Q1. Check and describe the projection of each dataset you intend to use and perform any necessary reprojections.
+```{r}
+
+counties <- st_read("Counties.shp")
+crs <- st_crs(32612)
+
+cty_crs <- st_transform(counties, crs)
+lmop_crs <- st_transform(lmopshp, crs(counties))
+
+
+```
+
+Q2. Use one of the merging tools we reviewed in class to integrate two or more of your datasets (e.g. over(), merge(), extract(), etc.). Don’t forget to document this process and to describe why you’re performing the data integration (e.g. “I want to link county-level landuse to county demographics.”) 
+```{r}
+"The LMOP dataset does not work with this goal."
+```
+
+Q3. Extract two subsets of your data of interest to you using spdplyr or base R indexing. These subsets can be based on location in space or on attributes (i.e. counties in Utah or counties that start with “A”). Compare these two datasets visually.
+```{r}
+priv <- subset(lmop_crs, lmop_crs$Ownership.Type == "Private")
+pub <- subset(lmop_crs, lmop_crs$Ownership.Type == "Public")
+
+plot(priv$Year.Landfill.Opened, priv$Waste.in.Place..tons., col = "blue", pch = 16, main = "Waste in Place  by Year Opened: Private- vs Public-Owned Landfills", xlab = "Year Opened", ylab = "Waste in Place (Tons)")+
+  points(pub$Year.Landfill.Opened, pub$Waste.in.Place..tons., col = "red", pch = 16)
+  legend(x = "topright",legend = c("Private", "Public"), title = "Ownership", fill = c("blue", "red"))
+```
+
+Q4. Create a new spatial object, perhaps defining a region or point of interest. Visualize your data.
+```{r}
+UT_cty_lf <- subset(lmop_crs, lmop_crs$County == "Utah")
+plot(UT_cty_lf$Year.Landfill.Opened, UT_cty_lf$Waste.in.Place..tons., col = "darkgreen", pch = 19, main = "Waste in Place by Year Opened, Utah County Landfills", xlab = "Year Opened", ylab = "Waste in Place (Tons)")
+```
+
+Q5. Create a spatial visualization of your data using ggplot2. Describe the visualization as well as any interesting patterns or trends.
+```{r}
+counties <- st_read("Counties.shp")
+
+cty_crs <- st_transform(counties, crs)
+lmop_crs <- st_transform(lmopshp, crs(counties))
+
+ggplot(data = cty_crs) +
+  geom_sf(fill = "grey83") +
+  geom_sf(data = lmop_crs, aes(size = lmop_crs$Waste.in.Place..tons., color = lmop_crs$LFG.Collection.System.In.Place.), alpha = 0.5) +
+  geom_sf(data = cand, aes(size = cand$Waste.in.Place..tons., color = cand$Current.Project.Status), alpha = 0.9) +
+  labs(color = "LFG Collection System", size = "Waste in Place (Tons)") +
+  theme_void()
+
+#this also works
+
+ggplot(data = cty_crs) +
+  geom_sf(fill = "grey83") +
+  geom_sf(data = lmop_crs, aes(size = lmop_crs$Waste.in.Place..tons., color = lmop_crs$Current.Project.Status), alpha = 0.5) +
+  labs(color = "LFG Collection System", size = "Waste in Place (Tons)") +
+  theme_void()
+
+```
+
+Q6. Create a spatial visualization of your data using tmap. Describe the visualization as well as any interesting patterns or trends
+```{r}
+#install.packages("tmap")
+library(tmap)
+lmop <- read.csv("lmopdataut2.csv")
+lmop_NA<- subset(lmop, !is.na(lmop$Latitude)) #removed NAs#
+lmopshp <- st_as_sf(lmop_NA, coords = c("Longitude", "Latitude"), crs = st_crs(4326))
+
+counties <- st_read("Counties.shp")
+crs <- st_crs(32612)
+cty_crs <- st_transform(counties, crs)
+lmop_crs <- st_transform(lmopshp, crs(counties))
+
+tm_shape(cty_crs) +
+  tm_polygons(fill = "gray93") +
+  tm_shape(lmop_crs) +
+  tm_symbols(size = "Landfill.Waste..millions.of.tons.", col = "Categories", fill = "Dark2", alpha = 0.9, scale = 2.5) +
+  tm_layout(legend.outside = TRUE, legend.frame = FALSE, frame = FALSE) 
+
+```
+
+
+#Shiny App!
+
+
+library(shiny)
+library(leaflet)
+library(DT)
+library(sf)
+library(scales)  
+library(leaflet.extras) 
+library(bslib)
+
+
+lmop2 <- read.csv("lmopdataut2.csv")
+lmop_NA2 <- subset(lmop2, !is.na(lmop2$Latitude))  
+lmopshp2 <- st_as_sf(lmop_NA2, coords = c("Longitude", "Latitude"), crs = st_crs(4326))
+lmop_crs2 <- st_transform(lmopshp2, crs(counties))
+
+
+data <- st_transform(lmop_crs2, crs = 4326)
+map <- st_transform(cty_crs, crs = 4326)
+
+
+pal <- colorFactor(palette = "Dark2", domain = lmop_crs2$Categories)
+
+# UI definition
+ui <- fluidPage(
+    titlePanel("Utah Landfill Gas Capture System Explorer"),
+    sidebarLayout(
+        sidebarPanel(
+            selectInput(inputId = "landfillselected",
+                        label = "Landfill Selected:",
+                        choices = unique(data$Landfill.Name),
+                        selected = unique(data$Landfill.Name)[1])),
+        mainPanel(
+            leafletOutput(outputId = "map_data"),
+            DTOutput("table")
+        )
+    ),
+    theme = bs_theme(preset = "united")
+)
+
+# Server logic
+server <- function(input, output, session) {
+  
+  showPopup <- function(lng, lat, content) {
+    leafletProxy("map_data") %>%
+      addPopups(lng, lat, content, layerId = "selectedLandfillPopup")
+  }
+
+  mydata <- reactive({
+    if (is.null(input$landfillselected)) {
+      df <- data
+    } else {
+      df <- data[data$Landfill.Name %in% input$landfillselected, ]
+    }
+    df
+  })
+  
+  output$table <- DT::renderDataTable(
+    datatable(mydata())
+  )
+
+  output$map_data <- renderLeaflet({
+    leaflet(options = leafletOptions(minZoom = 6, maxZoom = 12)) %>%
+      setView(lng = -112, lat = 39.5, zoom = 6) %>%
+      addProviderTiles(providers$Esri.WorldStreetMap) %>%
+      addPolygons(data = map,
+                  fillColor = "grey93",
+                  color = "grey",
+                  weight = 2) %>%
+      addCircleMarkers(data = data,
+                       fillColor = ~pal(Categories),
+                       color = NA,
+                       radius = ~Landfill.Waste..millions.of.tons. + 5,
+                       fillOpacity = 1,
+                       popup = ~paste("", Landfill.Name, "<br>",
+                                      "Status:", Categories, "<br>",
+                                      "Landfill Waste: ", Landfill.Waste..millions.of.tons., " million tons"), 
+                       layerId = ~Landfill.Name)
+  })
+
+  observeEvent(input$landfillselected, {
+    req(input$landfillselected)
+    
+    selected_point <- data[data$Landfill.Name == input$landfillselected, ]
+    
+  if (nrow(selected_point) > 0) {
+    coords <- st_coordinates(selected_point)
+    lng <- coords[1]
+    lat <- coords[2]
+
+    leafletProxy("map_data") %>%
+      clearPopups() %>% 
+      setView(lng = lng, lat = lat, zoom = 10) %>%
+      addPopups(
+        lng = lng,
+        lat = lat,
+        popup = paste0("<strong>", selected_point$Landfill.Name, "</strong><br>",
+                       "Status: ", selected_point$Categories, "<br>",
+                       "Landfill Waste: ", selected_point$Landfill.Waste..millions.of.tons., " million tons"),
+        layerId = "selectedLandfillPopup"
+      )
+  }
+})
+}
+
+# Run the application
+shinyApp(ui = ui, server = server)
+
