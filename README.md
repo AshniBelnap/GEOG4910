@@ -4,3 +4,7 @@
 ![LMOP_MAP](https://github.com/user-attachments/assets/f282289e-4ed5-4496-8c25-d16279eaab07)
 
 ### https://ashnibelnap.shinyapps.io/Landfill_Gas_Capture_Systems_in_UT/ 
+
+### Data sources
+### https://www.epa.gov/lmop/lmop-landfill-and-project-database
+### https://opendata.gis.utah.gov/datasets/utah-county-boundaries/about
